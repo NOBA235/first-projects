@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tacker App</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+
+        }
+        .container{
+          max-width:500px;
+            padding: 20px;
+           min-height: 100vh;
+        margin: 0 auto;
+           background-color: rgb(218, 226, 222);
+           border-radius: 7px;
+           box-sizing: border-box;
+        }
+        .expenses{
+            color: rgb(138, 17, 17);
+
+        }
+        .spent{
+            color: rgb(167, 40, 40);
+        }
+        #form{
+            background-color: aliceblue;
+            padding: 20px;
+        }
+
+#balanceText {
+  cursor: pointer;
+  text-decoration: underline;
+  color: rgba(157, 178, 201, 0.9);
+   font-size:20px;
+            font-weight: 100;
+}
+#balanceText:hover {
+  color: #f4f4f4;
+}
+
+        #historyText{
+             text-decoration: underline;
+            color: rgba(157, 178, 201, 0.692);
+            font-size:20px;
+            font-weight: 100;
+            visibility:hidden ;
+        }
+        
+#historyText:hover {
+  color: #f4f4f4;
+}
+
+.balance-card {
+  background-color: rgb(88, 83, 83);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+        #text1{
+            margin:20px auto;
+            text-align: center;
+            box-shadow: 1px 1px  rgba(210, 233, 210, 0.63);
+            border-radius: 4px;
+            width: 300px;
+        }
+    h1{
+        text-align:center;
+
+    }
+    .earn{
+        color: rgb(18, 83, 18);
+    }
+    .Manage-money{
+        color: aliceblue;
+        background-color: #333;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 20px;
+        
+    }
+    .btn{
+        border-radius: 45px;
+        padding:0 20px;
+        border: none;
+        color: rgb(214, 212, 209);
+        text-align: center;
+        box-shadow: 0 0 10px rgb(136, 128, 128);
+        margin-left: 80px;
+         background-color:rgba(167, 165, 147, 0.432) ;
+    }
+    .btn:hover{
+        background-color: white;
+        color: #333;
+    }
+    
+    
+    </style>
+</head>
+<body>
+       <div id="text1">
+        <h1>Track Your Expenses</h1>
+        </div>
+    <div class="container">
+  
+<form id="form">
+    <h3 class="earn">Monthly Income</h3>
+    <label for="income">Income:</label>
+    <input type="number" id="income" placeholder="Enter Your Income ">
+    <h3 class="spent"> Monthly Expenses</h3>
+    <div class="curernt-expense">
+    <input type="number" id="current-expense" placeholder="Enter Today's Expense">
+    
+
+   <div id="expenseTotal">
+<h3>This Month's Expenses:<span>$00</span> </h3>
+   
+   </div>
+   </div>
+              
+
+ 
+</form>
+<div class="Manage-money">
+
+ <button class="btn" id="btn">   <h3>Manage Your Money</h3></button>
+<div class="balance" id="balance">
+    <label for="balance-btn"></label>
+    <h4 class="hidden" id="balance-btn">
+        <span id="balanceText">check Your balance<span><i class="fas fa-money-bill"></i></i></span></h4>
+   <div id="balanceCard"></div>
+</div>
+
+<ul id="Transaction-list"></ul>
+<span id="historyText" >Check Your Transactions History</span>
+</div>
+    </div>
+<script>
+  const form = document.getElementById("form");
+  const CurrentExpense=document.getElementById("current-expense")
+  const amountInput = document.getElementById("income");
+ const balanceAmount=document.getElementById("balance");
+  const transactionList = document.getElementById("Transaction-list");
+ const btnEl=document.getElementById("btn");
+  const expenseTotalDisplay = document.getElementById("expenseTotal");
+const balanceBtn=document.getElementById("balance-btn");
+const textEl=document.getElementById("balanceText");
+const transactionText=document.getElementById("historyText")
+
+  function getTransactions(){
+  return  JSON.parse(localStorage.getItem("transactions")) ||[];
+
+  }
+btnEl.addEventListener("click",displayUi);
+transactionText.addEventListener("click",renderTransactionLists)
+
+function displayUi(e){
+    textEl.style.visibility="visible";
+  transactionText.style.visibility="visible";
+}
+
+textEl.addEventListener("click",balanceDisplay)
+
+
+function balanceDisplay(){
+    
+    const income=parseFloat(amountInput.value );
+    const expense=parseFloat(CurrentExpense.value);
+if(isNaN(income)||isNaN(expense) ||income<0||expense<0) {
+    alert("Please enter a valid number")
+    return;
+}
+const balanceAmountValue=income-expense;
+const balanceCardContainer=document.getElementById("balanceCard");
+balanceCardContainer.innerHTML="";
+ textEl.style.visibility="hidden";
+ amountInput.value ="";
+ CurrentExpense.value="";
+  transactionText.style.visibility="hidden";
+  const transactions = getTransactions();
+transactions.push({
+    income,
+    expense,
+    balance: balanceAmountValue,
+    date: new Date().toLocaleString()
+});
+localStorage.setItem("transactions", JSON.stringify(transactions));
+
+const totalBalance=transactions.reduce((acc,transaction)=>{
+    return acc +(transaction.income -transaction.expense)
+},0);
+const card=document.createElement("div");
+card.className="balance-card";
+card.innerHTML=`
+<h3>Balance:$${totalBalance.toFixed(2)}</h3>
+
+
+`;
+balanceCardContainer.appendChild(card);
+
+
+}
+function renderTransactionLists() {
+    const transactions = getTransactions();
+    transactionList.innerHTML = ""; // Clear previous list
+
+    transactions.forEach(transaction => {
+        const li = document.createElement("li");
+        li.className = "li";
+        li.innerHTML = `
+            <strong>Date:</strong> ${transaction.date} <br>
+            <strong>Income:</strong> $${transaction.income} <br>
+            <strong>Expense:</strong> $${transaction.expense} <br>
+            <strong>Balance:</strong> $${transaction.balance}
+        `;
+        transactionList.appendChild(li);
+    });
+}
+renderTransactionLists();
+
+</script>
+</body>
+</html>
+

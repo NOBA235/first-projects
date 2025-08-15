@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body{     
+      
+      padding: 0;
+      margin: 0;
+      background-color: rgb(161, 153, 143);
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    
+    }
+    #user-score{
+      color: green;
+    }
+    #computer-score{
+      color: rgb(44, 24, 1);
+    }
+    p{
+      text-align: center;
+      
+    }
+    h2{
+      font-size: 2rem;
+      text-align: center;
+      padding-top: 100px;
+    }
+    .buttons{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    
+    }
+    button{
+      border: none;
+      padding: 20px;
+      margin: 0 .5rem;
+      border-radius: 8px;
+      font-size: 5rem;
+    }
+    button:hover{
+      opacity: 0.7;
+    }
+    #rock{
+      background-color: rgb(87, 24, 24);
+    }
+    #paper{
+      background-color: green;
+    }
+    #scissor{
+      background-color: rgb(223, 207, 188);
+    }
+  </style>
+</head>
+<body>
+  <h2>Rock Paper Scissor Game</h2>
+  <p>Choose Your Move:</p>
+  <div class="buttons">
+<button id="rock">&#x1f44A;</button>
+<button id="paper">&#x1f590;</button>
+<button id="scissor">&#x270c;</button>
+  
+ </div>
+  <p id="result">You Won!</p>
+  <p id="scores">
+    Your score: <span id="user-score">0</span>
+    computer score:<span id="computer-score">0</span>
+  </p>
+  <script>
+    const computerScoreEl=document.getElementById("computer-score");
+    const playerScoreEl=document.getElementById("user-score");
+    const resultEl=document.getElementById("result");
+    const buttons=document.querySelectorAll("button");
+    
+      let playerscore=0;
+      let computerscore=0;
+   
+      buttons.forEach((button)=>{
+        button.addEventListener("click",()=>{
+          const result=playRound(button.id,computerChoice())
+          resultEl.textContent=result;
+        })
+      })
+   function computerChoice(){
+    const choices=["rock","paper","scissor"];
+   const randomChoices=Math.floor(Math.random()*choices.length)
+    return choices[randomChoices];
+   }
+  
+   function playRound(playerselection,computerselection){
+    if(playerselection===computerselection){
+      return "its a tie";
+    }else if(
+      (playerselection==="rock" &&
+      computerselection==="scissor") ||
+      (playerselection==="paper" &&
+        computerselection==="rock")||
+        (playerselection==="scissor"&&
+          computerselection==="paper"
+        )
+    ){
+      playerscore++;
+      playerScoreEl.textContent=playerscore;
+      return "You Win! " + playerselection + " beats " + computerselection;
+    }else if(
+      (playerselection==="scissor" &&
+     computerselection==="rock") ||
+      (playerselection==="rock" &&
+        computerselection==="paper")||
+        (playerselection==="paper"&&
+          computerselection==="scissor")
+  ){
+    computerscore++;
+    computerScoreEl.textContent=computerscore;
+    return "You Lose! "+ computerselection + " beats " + playerselection;
+  }
+      
+   }
+</script>
+</body>
+</html>

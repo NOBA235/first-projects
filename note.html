@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note Taking App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #333;
+      font-family: sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #searchInput {
+      background-color: #333;
+      border-radius: 16px;
+      border: none;
+      padding: 10px 20px;
+      box-shadow: 2px 2px 20px #000;
+      color: white;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    #searchInput::placeholder {
+      color: #ccc;
+  
+        }
+
+    #searchInput:hover {
+      background-color: aliceblue;
+      color: black;
+    }
+
+    .container {
+      background-color: #333;
+      margin-top: 10px;
+      min-height: 100vh;
+      display: grid;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    #addNote {
+      font-size: 50px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      border: none;
+      box-shadow: 1px 2px 20px black;
+      border-radius: 10px;
+      padding: 10px 20px;
+      background-color: white;
+      cursor: pointer;
+    }
+
+    .note-card {
+      background-color: #4d4949;
+      color: white;
+      height: 200px;
+      box-shadow: 1px 2px 40px black;
+      padding: 10px;
+      resize: vertical;
+      border-radius: 8px;
+      font-size: 16px;
+      border: none;
+    }
+
+    .note-card:focus {
+      outline: none;
+    }
+    #savebtn{
+      background-color: #333;
+      color: #eee4e4;
+      box-shadow: 0 0 .20px;
+      position: fixed;
+      bottom: 20px;
+      border-radius: 20px;
+      padding: 7px;
+      cursor: pointer;
+     
+    }
+    
+    .hidden{
+      visibility:hidden !important;
+
+
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <input type="text" id="searchInput" placeholder="Search for note ☰" />
+
+  </header>
+
+  <div class="container" id="note-area">
+    <button class="addbtn" id="addNote">+</button>
+     <button id="savebtn" class="hidden">Save note</button>
+  </div>
+
+  <script>
+    const noteArea = document.getElementById("note-area");
+    const addBtn = document.getElementById("addNote");
+    const saveBtn=document.getElementById("savebtn");
+    let savedNotes=JSON.parse(localStorage.getItem("savedNotes"))||[];
+    savedNotes.forEach(text => {
+      createNotecard(text);
+      
+    });
+
+    function createNotecard(text="") {
+    
+      const note = document.createElement("textarea");
+      note.className = "note-card"
+      note.value=text;
+      note.placeholder = "Write your note here...";
+      noteArea.insertBefore(note, addBtn); 
+    }
+  
+
+    addBtn.addEventListener("click",()=>{
+     createNotecard();
+     saveBtn.classList.remove("hidden");
+     });
+     
+  saveBtn.addEventListener("click", () => {
+    const noteCards = document.querySelectorAll(".note-card");
+    const notes = [];
+    noteCards.forEach(note => {
+      if (note.value.trim() !== "") {
+        notes.push(note.value.trim());
+      }
+    });
+    localStorage.setItem("savedNotes", JSON.stringify(notes));
+    alert("Notes saved!");
+  });
+
+
+  </script>
+</body>
+</html>

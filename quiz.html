@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <style>
+        *{
+            padding: 0;
+            margin:0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: rgb(7, 7, 7);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+         
+        }
+        .hidden{
+        text-align: center;
+        visibility: visible;
+        color: white;
+        margin-top: 60px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 2rem;
+       text-shadow: 0 0 10px rgba(255, 255, 255, 0.5),
+             0 0 20px rgba(255, 255, 255, 0.4);
+
+
+        }
+        .container-page{
+            display: flex;
+            flex-direction: column;
+            height:450px;
+            width:350px;
+            margin: 0 auto;
+          
+        }
+        
+            .subject{
+            border-radius: 45px;
+            background: #222;
+            width:250px;
+            padding:15px;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            color: rgb(225, 238, 235);
+            font-size:large;
+            margin: 20px ;
+            border: 2px solid rgb(56, 56, 194);
+            font-weight: 600;
+           box-shadow: 2px 4px 10px rgba(224, 195, 195, 0.2);
+
+            text-shadow: 2px 2px 8px rgba(240, 227, 227, 0.3)
+        }
+      
+.subject:hover {
+    background: #444;
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+          
+ .score{
+    color: #01270a;
+    font-size: larger;
+ }       
+  .quizBox {
+    background-color: aliceblue;
+  }  
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h2 class="hidden">Choose Your Subject</h2>
+    </header>
+     <form></form>
+    <div class="container-page">
+      
+    <div id="maths" class="subject">Maths</div>
+      <div id="science" class="subject">Science</div>
+          <div id="history" class="subject">History</div>
+              <div id="technology" class="subject">Technology</div>
+    </div>
+    <div class="score" id="score"></div>
+</form>
+<script>
+    const mathsEl=document.getElementById("maths").addEventListener("click",()=>startQuiz("maths"));
+    const scienceEl=document.getElementById("science").addEventListener("click",()=>startQuiz("science"));;
+    const historyEl=document.getElementById("history").addEventListener("click",()=>startQuiz("history"));;
+    const technology=document.getElementById("technology").addEventListener("click",()=>startQuiz("technology"));;
+    const container=document.querySelector(".container-page");
+    const scoreEl=document.getElementById("score");
+    const form=document=document.querySelector("form");
+function getMathsQuestion()
+{
+    return[
+  {
+    question: "What is 5 + 7?",
+    options: ["10", "11", "12", "13"],
+    answer: "12"
+  },
+  {
+    question: "What is the square root of 81?",
+    options: ["7", "8", "9", "10"],
+    answer: "9"
+  },
+  {
+    question: "What is 15 × 3?",
+    options: ["30", "45", "35", "50"],
+    answer: "45"
+  },
+  {
+    question: "What is 100 ÷ 4?",
+    options: ["20", "25", "30", "15"],
+    answer: "25"
+  }
+];
+
+}
+function getScienceQuestion()
+{
+    return [
+  {
+    question: "What is the chemical formula of water?",
+    options: ["H2O", "CO2", "O2", "H2SO4"],
+    answer: "H2O"
+  },
+  {
+    question: "How many planets are there in our solar system?",
+    options: ["7", "8", "9", "10"],
+    answer: "8"
+  },
+  {
+    question: "What is the speed of light in vacuum?",
+    options: ["3 × 10^8 m/s", "3 × 10^6 m/s", "1.5 × 10^8 m/s", "9.8 m/s²"],
+    answer: "3 × 10^8 m/s"
+  },
+  {
+    question: "Which part of the cell contains genetic material?",
+    options: ["Nucleus", "Mitochondria", "Ribosome", "Cytoplasm"],
+    answer: "Nucleus"
+  }
+];
+}
+     
+function getHistoryQuestion(){
+    return [
+  {
+    question: "Who was the first President of the United States?",
+    options: ["George Washington", "Abraham Lincoln", "Thomas Jefferson", "John Adams"],
+    answer: "George Washington"
+  },
+  {
+    question: "In which year did World War II end?",
+    options: ["1940", "1945", "1950", "1939"],
+    answer: "1945"
+  },
+  {
+    question: "Which empire built the Colosseum?",
+    options: ["Greek Empire", "Egyptian Empire", "Roman Empire", "Ottoman Empire"],
+    answer: "Roman Empire"
+  },
+  {
+    question: "Who was the leader of India’s independence movement?",
+    options: ["Jawaharlal Nehru", "Subhas Chandra Bose", "Mahatma Gandhi", "Sardar Patel"],
+    answer: "Mahatma Gandhi"
+  }
+];
+};
+function getTechnologyQuestion(){
+    return[
+  {
+    question: "What does HTML stand for?",
+    options: [
+      "Hyper Text Markup Language",
+      "Home Tool Markup Language",
+      "Hyperlinks and Text Markup Language",
+      "Hyperlinking Text Main Language"
+    ],
+    answer: "Hyper Text Markup Language"
+  },
+  {
+    question: "Who is known as the father of computers?",
+    options: ["Bill Gates", "Charles Babbage", "Alan Turing", "Steve Jobs"],
+    answer: "Charles Babbage"
+  },
+  {
+    question: "What does CPU stand for?",
+    options: ["Central Processing Unit", "Central Programming Unit", "Computer Processing Unit", "Control Panel Unit"],
+    answer: "Central Processing Unit"
+  },
+  {
+    question: "Which company developed the Android operating system?",
+    options: ["Google", "Microsoft", "Apple", "IBM"],
+    answer: "Google"
+  }
+];
+};
+
+function startQuiz(subject){
+   let questions=[];
+   if(subject==="maths"){
+    questions=getMathsQuestion();
+   }else if(subject==="science"){
+   questions=getScienceQuestion(); 
+   }else if(subject==="history"){
+    questions=getHistoryQuestion();
+   }else if(subject==="technology"){
+    questions=getTechnologyQuestion();
+   }
+    
+   loadQuiz(questions);
+
+}
+let current = 0;
+let score = 0;
+
+function loadQuiz(questions) {
+  container.innerHTML = ""; // Clear container
+  const quizBox = document.createElement("div");
+  quizBox.className = "quizBox";
+  container.appendChild(quizBox);
+
+  const currentQuestion = questions[current];
+
+  quizBox.innerHTML = `<h3>Q.${current + 1}: ${currentQuestion.question}</h3>`;
+
+  currentQuestion.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.style.background = "white";
+    btn.style.padding = "20px";
+    btn.style.margin = "10px";
+
+    btn.addEventListener("click", () => {
+      if (opt === currentQuestion.answer) {
+        btn.style.background = "green";
+        score++;
+      } else {
+        btn.style.background = "red";
+      }
+
+      setTimeout(() => {
+        current++; // ✅ Advance only after user interaction
+        if (current < questions.length) {
+          loadQuiz(questions); // Load next question
+        } else {
+          container.innerHTML = `<h3>Quiz Completed!</h3><p>Your Score: ${score}/${questions.length}</p>`;
+        }
+      }, 1000);
+    });
+
+    quizBox.appendChild(btn); // Add each option button
+  });
+}
+
+ 
+</script>
+</body>
+</html>
